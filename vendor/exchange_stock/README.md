@@ -2,7 +2,9 @@
 
 Keep a replacement item reserved until receipt of the matching returned item.
 
-Commerce and fulfillment · framework · 0.1.1
+Commerce and fulfillment · framework · 0.1.2
+
+Framework bird: Shoebill.
 
 ## Drive the workflow
 
@@ -32,10 +34,10 @@ blyxc native-run main.blyx -- request 42 reserved 42 received 42 shipped 42
 ## Try the published project
 
 ```sh
-nest demo exchange_stock@0.1.1
+nest demo exchange_stock@0.1.2
 blyxc native-run exchange_stock-demo/main.blyx
 ```
 
-Install with `nest add exchange_stock@0.1.1` and import `vendor::exchange_stock::exchange_stock`.
+Install with `nest add exchange_stock@0.1.2` and import `vendor::exchange_stock::exchange_stock`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

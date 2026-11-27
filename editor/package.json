@@ -2,7 +2,7 @@
   "name": "blyx-exchange-stock",
   "displayName": "Exchange Stock for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Keep a replacement item reserved until receipt of the matching returned item.",
   "license": "MIT",
   "engines": {
