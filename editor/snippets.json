@@ -1,0 +1,27 @@
+{
+  "exchange_stock_start": {
+    "prefix": "exchange_stock_start",
+    "body": "exchange_stock_start()",
+    "description": "Exchange Stock \u00b7 Keep a replacement item reserved until receipt of the matching returned item."
+  },
+  "exchange_stock_step": {
+    "prefix": "exchange_stock_step",
+    "body": "exchange_stock_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Exchange Stock \u00b7 Keep a replacement item reserved until receipt of the matching returned item."
+  },
+  "exchange_stock_command": {
+    "prefix": "exchange_stock_command",
+    "body": "exchange_stock_command(${1:snapshot})",
+    "description": "Exchange Stock \u00b7 Keep a replacement item reserved until receipt of the matching returned item."
+  },
+  "exchange_stock_replay": {
+    "prefix": "exchange_stock_replay",
+    "body": "exchange_stock_replay(${1:events}, ${2:values})",
+    "description": "Exchange Stock \u00b7 Keep a replacement item reserved until receipt of the matching returned item."
+  },
+  "Import exchange_stock": {
+    "prefix": "use_exchange_stock",
+    "body": "use vendor::exchange_stock::exchange_stock;",
+    "description": "Import the installed Exchange Stock module"
+  }
+}

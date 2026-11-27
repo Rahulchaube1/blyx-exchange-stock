@@ -1,0 +1,37 @@
+use std::cli;
+use vendor::exchange_stock::exchange_stock;
+
+fn main() {
+    let mut state = exchange_stock_start();
+    state = exchange_stock_step(state, "request", 42.0);
+    println!(exchange_stock_command(state));
+    state = exchange_stock_step(state, "reserved", 42.0);
+    println!(exchange_stock_command(state));
+    state = exchange_stock_step(state, "received", 41.0);
+    println!(exchange_stock_command(state));
+    state = exchange_stock_step(state, "received", 42.0);
+    println!(exchange_stock_command(state));
+    state = exchange_stock_step(state, "shipped", 42.0);
+    println!(exchange_stock_command(state));
+    println!(len(exchange_stock_step([], "bad", 0.0)));
+    println!(exchange_stock_command(exchange_stock_step(exchange_stock_start(), "unrecognized", 0.0)));
+    println!(len(exchange_stock_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "request");
+    events = args_push(events, "reserved");
+    events = args_push(events, "received");
+    events = args_push(events, "shipped");
+    println!(exchange_stock_command(exchange_stock_replay(events, [42, 42, 42, 42])));
+    let branch_0 = exchange_stock_step([0, 0, 0], "request", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && exchange_stock_command(branch_0) == "find_replacement");
+    let branch_1 = exchange_stock_step([1, 0, 0], "unavailable", 0.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && exchange_stock_command(branch_1) == "offer_refund");
+    let branch_2 = exchange_stock_step([1, 0, 0], "reserved", 0.0);
+    println!(at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && exchange_stock_command(branch_2) == "issue_return_label");
+    let branch_3 = exchange_stock_step([3, 0, 0], "received", 0.0);
+    println!(at(branch_3, 0) == 4.0 && at(branch_3, 1) == 0.0 && exchange_stock_command(branch_3) == "release_replacement");
+    let branch_4 = exchange_stock_step([3, 0, 0], "cancel", 0.0);
+    println!(at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && exchange_stock_command(branch_4) == "unreserve");
+    let branch_5 = exchange_stock_step([4, 0, 0], "shipped", 0.0);
+    println!(at(branch_5, 0) == 2.0 && at(branch_5, 1) == 0.0 && exchange_stock_command(branch_5) == "close_exchange");
+}
