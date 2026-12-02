@@ -1,0 +1,59 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use exchange_stock;
+
+pub fn exchange_stock_verify_install() -> i64 {
+    let mut state = exchange_stock_start();
+    state = exchange_stock_step(state, "request", 42.0);
+    if (exchange_stock_command(state)) != "find_replacement" { return 1; }
+    state = exchange_stock_step(state, "reserved", 42.0);
+    if (exchange_stock_command(state)) != "issue_return_label" { return 2; }
+    state = exchange_stock_step(state, "received", 41.0);
+    if (exchange_stock_command(state)) != "reject" { return 3; }
+    state = exchange_stock_step(state, "received", 42.0);
+    if (exchange_stock_command(state)) != "release_replacement" { return 4; }
+    state = exchange_stock_step(state, "shipped", 42.0);
+    if (exchange_stock_command(state)) != "close_exchange" { return 5; }
+    if (len(exchange_stock_step([], "bad", 0.0))) != 0 { return 6; }
+    if (exchange_stock_command(exchange_stock_step(exchange_stock_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(exchange_stock_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "request");
+    events = args_push(events, "reserved");
+    events = args_push(events, "received");
+    events = args_push(events, "shipped");
+    if (exchange_stock_command(exchange_stock_replay(events, [42, 42, 42, 42]))) != "close_exchange" { return 9; }
+    let branch_0 = exchange_stock_step([0, 0, 0], "request", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && exchange_stock_command(branch_0) == "find_replacement") != true { return 10; }
+    let branch_1 = exchange_stock_step([1, 0, 0], "unavailable", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && exchange_stock_command(branch_1) == "offer_refund") != true { return 11; }
+    let branch_2 = exchange_stock_step([1, 0, 0], "reserved", 0.0);
+    if (at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && exchange_stock_command(branch_2) == "issue_return_label") != true { return 12; }
+    let branch_3 = exchange_stock_step([3, 0, 0], "received", 0.0);
+    if (at(branch_3, 0) == 4.0 && at(branch_3, 1) == 0.0 && exchange_stock_command(branch_3) == "release_replacement") != true { return 13; }
+    let branch_4 = exchange_stock_step([3, 0, 0], "cancel", 0.0);
+    if (at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && exchange_stock_command(branch_4) == "unreserve") != true { return 14; }
+    let branch_5 = exchange_stock_step([4, 0, 0], "shipped", 0.0);
+    if (at(branch_5, 0) == 2.0 && at(branch_5, 1) == 0.0 && exchange_stock_command(branch_5) == "close_exchange") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn exchange_stock_check_name(code: i64) -> str {
+    if code == 1 { return "request 42.0: find_replacement"; }
+    if code == 2 { return "reserved 42.0: issue_return_label"; }
+    if code == 3 { return "received 41.0: reject"; }
+    if code == 4 { return "received 42.0: release_replacement"; }
+    if code == 5 { return "shipped 42.0: close_exchange"; }
+    if code == 6 { return "len(exchange_stock_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "exchange_stock_command(exchange_stock_step(exchange_stock_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(exchange_stock_replay(args_new(), [1]))"; }
+    if code == 9 { return "exchange_stock_command(exchange_stock_replay(events, [42, 42, 42, 42]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && exchange_stock_command(branch_0) == \"find_replacement\""; }
+    if code == 11 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && exchange_stock_command(branch_1) == \"offer_refund\""; }
+    if code == 12 { return "at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && exchange_stock_command(branch_2) == \"issue_return_label\""; }
+    if code == 13 { return "at(branch_3, 0) == 4.0 && at(branch_3, 1) == 0.0 && exchange_stock_command(branch_3) == \"release_replacement\""; }
+    if code == 14 { return "at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && exchange_stock_command(branch_4) == \"unreserve\""; }
+    if code == 15 { return "at(branch_5, 0) == 2.0 && at(branch_5, 1) == 0.0 && exchange_stock_command(branch_5) == \"close_exchange\""; }
+    ""
+}
