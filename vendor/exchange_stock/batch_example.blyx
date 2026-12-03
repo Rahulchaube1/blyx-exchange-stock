@@ -1,0 +1,13 @@
+use std::cli;
+use exchange_stock;
+use batch;
+
+fn main() {
+    let first = exchange_stock_replay_chunk(exchange_stock_start(), args_push(args_push(args_new(), "request"), "unrecognized"), [42.0, 0]);
+    let checkpoint = exchange_stock_resume(first);
+    let tail = exchange_stock_replay_chunk(checkpoint, args_push(args_push(args_push(args_new(), "reserved"), "received"), "shipped"), [42.0, 42.0, 42.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(exchange_stock_command(checkpoint));
+    println!(exchange_stock_command(exchange_stock_resume(tail)));
+}
