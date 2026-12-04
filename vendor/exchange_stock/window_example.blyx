@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use exchange_stock;
+
+fn main() {
+    let initial = exchange_stock_cursor();
+    let first = exchange_stock_replay_window(initial, 0, args_push(args_new(), "request"), [42.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_new(), "request"), "reserved"), "received"), "shipped");
+    let values = [42.0, 42.0, 42.0, 42.0];
+    let finished = exchange_stock_replay_window(first, 0, remaining, values);
+    let repeated = exchange_stock_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(exchange_stock_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
